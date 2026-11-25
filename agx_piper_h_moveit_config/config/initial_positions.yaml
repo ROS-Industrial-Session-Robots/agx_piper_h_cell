@@ -1,0 +1,10 @@
+# Initial positions of the ros2_control mock hardware: the REST pose of the SRDF
+# (joint2 and joint3 have a limit at 0.0), gripper closed
+initial_positions:
+  joint1: 0.0
+  joint2: 0.0872665
+  joint3: -0.0872665
+  joint4: 0.0
+  joint5: 0.0
+  joint6: 0.0
+  gripper: 0.0

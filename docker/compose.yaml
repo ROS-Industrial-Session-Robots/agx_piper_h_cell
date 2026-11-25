@@ -1,0 +1,28 @@
+x-build: &build
+  context: ..
+  dockerfile: docker/Dockerfile
+
+services:
+  # Data-only image with the description and the MoveIt config, mounted read-only by other
+  # containers (e.g. move_group_server). Only built, never started:
+  #   docker compose --profile descriptions build agx_piper_h_descriptions
+  agx_piper_h_descriptions:
+    build:
+      <<: *build
+      dockerfile: docker/descriptions.Dockerfile
+    image: agx_piper_h_descriptions:jazzy
+    profiles:
+      - descriptions
+
+  # Headless ros2_control with mock hardware, robot_state_publisher and the controllers (no MoveIt):
+  #   docker compose up agx_piper_h_mock
+  agx_piper_h_mock:
+    build: *build
+    image: agx_piper_h:jazzy
+    container_name: agx_piper_h_mock
+    network_mode: host
+    ipc: host
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+    command: ros2 launch agx_piper_h_bringup bringup.launch.py

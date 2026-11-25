@@ -1,0 +1,7 @@
+# Limits for the Pilz planner. Kept low: the joint acceleration limits of the Piper
+# (joint_limits.yaml) are 1.0 rad/s², higher Cartesian accelerations violate them along LIN motions.
+cartesian_limits:
+  max_trans_vel: 0.3
+  max_trans_acc: 0.5
+  max_trans_dec: -0.5
+  max_rot_vel: 0.8

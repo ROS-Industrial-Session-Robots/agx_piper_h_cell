@@ -1,0 +1,18 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: agx_arm_urdf
+    relative_path: piper_h/urdf/piper_h_with_gripper_description.xacro
+  srdf:
+    relative_path: config/agx_piper_h.srdf
+  package_settings:
+    author_name: Fraunhofer IPA
+    author_email: ipa@fhg.de
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
